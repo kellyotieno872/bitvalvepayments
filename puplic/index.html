@@ -3,320 +3,450 @@
 
 <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>BitVal Pay — Checkout</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Smart-Transacts</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700;800&display=swap" rel="stylesheet">
+
     <style>
+        /* ---------------------------------------------------
+   GLOBAL
+--------------------------------------------------- */
+        
          :root {
-            --bg: #0f1724;
-            --card: #0b1220;
-            --accent: #06b6d4;
-            --muted: #94a3b8;
-            --glass: rgba(255, 255, 255, 0.03)
+            --bg-hero: #6f7578;
+            --accent-pink: #ff007f;
+            --accent-blue: #0b63ff;
+            --accent-green: #00c46b;
+            --page-bg: #f7f7f9;
+            --muted: #8d9399;
         }
         
-        html,
         body {
-            height: 100%;
             margin: 0;
-            font-family: Inter, Segoe UI, system-ui, Segoe, Roboto, 'Helvetica Neue', Arial;
-            background: linear-gradient(180deg, #071029 0%, #071b2b 100%);
-            color: #e6eef6
+            font-family: "Montserrat", sans-serif;
+            background: var(--page-bg);
+            color: #111;
         }
+        /* container */
         
-        .wrap {
-            min-height: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 28px
+        .wrapper {
+            width: 100%;
+            max-width: 1200px;
+            margin: auto;
         }
+        /* ---------------------------------------------------
+   TOP NAV
+--------------------------------------------------- */
         
-        .card {
-            width: 720px;
-            max-width: 96%;
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
-            border-radius: 14px;
-            padding: 28px;
-            box-shadow: 0 6px 30px rgba(3, 7, 18, 0.6);
-            border: 1px solid rgba(255, 255, 255, 0.03)
-        }
-        
-        .brand {
-            display: flex;
-            gap: 12px;
-            align-items: center
-        }
-        
-        .logo {
-            width: 54px;
-            height: 54px;
-            border-radius: 10px;
-            background: linear-gradient(135deg, var(--accent), #7c3aed);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 700;
-            color: #051023
-        }
-        
-        h1 {
-            margin: 0;
-            font-size: 20px
-        }
-        
-        p.lead {
-            margin: 6px 0 18px;
-            color: var(--muted)
-        }
-        
-        .grid {
-            display: grid;
-            grid-template-columns: 1fr 320px;
-            gap: 20px
-        }
-        
-        @media (max-width:820px) {
-            .grid {
-                grid-template-columns: 1fr
-            }
-        }
-        
-        .details {
-            background: var(--glass);
-            padding: 16px;
-            border-radius: 10px
-        }
-        
-        .row {
+        .topbar {
             display: flex;
             justify-content: space-between;
-            padding: 8px 0;
-            border-bottom: 1px dashed rgba(255, 255, 255, 0.02)
+            align-items: center;
+            padding: 15px 25px;
         }
         
-        .row:last-child {
-            border-bottom: none
+        .topbar a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 600;
+            font-size: 14px;
+            margin-right: 12px;
         }
         
-        .amount {
-            font-size: 28px;
-            font-weight: 700;
-            margin-top: 6px
+        .login-btn {
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            padding: 7px 15px;
+            font-size: 13px;
+            cursor: pointer;
+        }
+        /* ---------------------------------------------------
+   HERO
+--------------------------------------------------- */
+        
+        .hero {
+            background: var(--bg-hero);
+            text-align: center;
+            padding: 50px 20px 40px;
+            color: white;
         }
         
-        .muted {
-            color: var(--muted);
-            font-size: 13px
+        .hero h1 {
+            margin: 0;
+            font-size: 26px;
+            font-weight: 800;
+            line-height: 1.25;
+            text-transform: uppercase;
         }
         
-        .actions {
+        .hero p {
+            max-width: 480px;
+            margin: 15px auto;
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .hero-buttons {
             display: flex;
-            gap: 8px;
-            margin-top: 14px
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 18px;
         }
         
         .btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 10px 14px;
-            border-radius: 10px;
+            padding: 10px 18px;
+            border-radius: 25px;
+            font-weight: 700;
             border: none;
             cursor: pointer;
-            font-weight: 600
+            font-size: 14px;
         }
         
-        .btn.primary {
-            background: linear-gradient(90deg, var(--accent), #7c3aed);
-            color: #051023
+        .btn.blue {
+            background: var(--accent-blue);
+            color: white;
         }
         
-        .btn.ghost {
+        .btn.pink {
+            background: var(--accent-pink);
+            color: white;
+        }
+        
+        .btn.outline {
             background: transparent;
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            color: #cfe8f3
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            color: white;
+        }
+        /* ---------------------------------------------------
+   PLATFORM CARDS
+--------------------------------------------------- */
+        
+        .section {
+            padding: 40px 20px;
+            text-align: center;
         }
         
-        .small {
-            font-size: 13px;
-            padding: 8px 10px;
-            border-radius: 8px
+        .section h2 {
+            font-size: 20px;
+            font-weight: 700;
+            color: #444;
+            margin-bottom: 25px;
         }
         
-        .notice {
-            margin-top: 12px;
+        .platform-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+        
+        @media (min-width:650px) {
+            .platform-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        
+        @media (min-width:960px) {
+            .platform-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+        
+        .platform {
+            background: white;
+            border-radius: 12px;
+            padding: 15px;
+            box-shadow: 0 5px 16px rgba(0, 0, 0, 0.05);
+        }
+        
+        .logo {
+            height: 48px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .platform-title {
+            font-weight: 700;
+            margin-top: 10px;
+        }
+        
+        .platform-desc {
+            color: var(--muted);
             font-size: 13px;
-            color: #dbeefe;
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0.01), transparent);
+            margin: 6px 0 12px;
+        }
+        
+        .pill {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .pill.blue {
+            background: var(--accent-blue);
+            color: white;
+        }
+        
+        .pill.green {
+            background: var(--accent-green);
+            color: white;
+        }
+        
+        .pill.white {
+            background: white;
+            border: 1px solid #ddd;
+        }
+        /* ---------------------------------------------------
+   WHO SECTION
+--------------------------------------------------- */
+        
+        .who-cards {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        @media (min-width:750px) {
+            .who-cards {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        
+        .who-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 5px 16px rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+        
+        .who-card h3 {
+            margin: 10px 0 5px;
+        }
+        
+        .who-card p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+        /* ---------------------------------------------------
+   FOOTER
+--------------------------------------------------- */
+        
+        .footer {
+            padding: 30px 20px;
+            text-align: center;
+            color: #888;
+            font-size: 13px;
+        }
+        /* ---------------------------------------------------
+   TRACKING MODAL
+--------------------------------------------------- */
+        
+        #tracking-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.55);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            z-index: 999;
+        }
+        
+        #tracking-box {
+            background: white;
+            width: 100%;
+            max-width: 380px;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+        }
+        
+        #trackingInput {
+            width: 100%;
             padding: 10px;
-            border-radius: 10px
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            margin-top: 10px;
         }
         
-        .status {
-            margin-top: 12px;
-            padding: 12px;
-            border-radius: 10px;
-            background: rgba(6, 182, 212, 0.06);
-            color: var(--accent);
-            display: none
+        #submitTrack {
+            margin-top: 15px;
+            width: 100%;
+            padding: 10px;
+            background: var(--accent-blue);
+            border: none;
+            color: white;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
         }
         
-        .success {
-            background: rgba(34, 197, 94, 0.08);
-            color: #a7f3d0
+        #closeBtn {
+            margin-top: 10px;
+            background: #ddd;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 8px;
+            cursor: pointer;
         }
         
-        .failure {
-            background: rgba(239, 68, 68, 0.06);
-            color: #fecaca
-        }
-        
-        footer {
-            margin-top: 18px;
+        #successBox,
+        #errorBox {
             font-size: 13px;
-            color: var(--muted)
-        }
-        
-        .copy {
-            cursor: pointer
-        }
-        
-        .receipt {
             margin-top: 12px;
-            padding: 12px;
-            border-radius: 10px;
-            background: rgba(255, 255, 255, 0.02);
-            font-family: monospace
+            display: none;
+        }
+        
+        #successBox {
+            color: green;
+        }
+        
+        #errorBox {
+            color: red;
         }
     </style>
 </head>
 
 <body>
-    <div class="wrap">
-        <div class="card" role="main" aria-labelledby="title">
-            <div class="brand">
-                <div class="logo">BV</div>
-                <div>
-                    <h1 id="title">BitVal Pay — Secure Checkout</h1>
-                    <p class="lead">Paying <strong>BitValve Agency</strong> via PayPal.</p>
-                </div>
+
+    <!-- NAV -->
+    <div class="topbar wrapper">
+        <div>
+            <a href="#">Products</a>
+            <a href="#">Blog</a>
+        </div>
+        <button class="login-btn">Log in</button>
+    </div>
+
+    <!-- HERO -->
+    <section class="hero">
+        <h1>Move Your Money<br> Around The World<br> With Smart-Transacts</h1>
+        <p>Link your M-Wallet to enjoy global transfers, tracking, and instant accept/cancel controls.</p>
+
+        <div class="hero-buttons">
+            <button class="btn outline" onclick="openTracking()">Track Payment</button>
+            <button class="btn blue" onclick="openTracking()">Accept Payment</button>
+            <button class="btn outline" onclick="openTracking()">Refund Request</button>
+            <button class="btn pink" onclick="openTracking()">Cancel Transaction</button>
+        </div>
+    </section>
+
+    <!-- PLATFORMS -->
+    <section class="section wrapper">
+        <h2>smart-transacts is for everyone using different cryptocurrency platforms.</h2>
+
+        <div class="platform-grid">
+
+            <div class="platform">
+                <div class="logo"><strong>PAXFUL</strong></div>
+                <div class="platform-title">Paxful</div>
+                <div class="platform-desc">Pay or receive using Paxful through M-Wallet.</div>
+                <button class="pill white">Link</button>
+                <button class="pill green">Accept</button>
             </div>
 
-            <div class="grid" style="margin-top:18px">
-                <div>
-                    <div class="details">
-                        <div class="row">
-                            <div><strong>Payee</strong>
-                                <div class="muted">PayPal email</div>
-                            </div>
-                            <div><strong id="payee">badhan70@hotmail.com</strong></div>
-                        </div>
-                        <div class="row">
-                            <div><strong>Payer</strong>
-                                <div class="muted">Company / Agency</div>
-                            </div>
-                            <div><strong id="payer">BitValve Agency</strong></div>
-                        </div>
-                        <div class="row">
-                            <div><strong>Amount</strong>
-                                <div class="muted">Currency USD</div>
-                            </div>
-                            <div>
-                                <div class="amount">$<span id="amount">50.49</span></div>
-                            </div>
-                        </div>
-
-                        <div class="row">
-                            <div><strong>Payment ID</strong>
-                                <div class="muted">Client reference</div>
-                            </div>
-                            <div><span id="clientRef">BV-<span id="refCode">` + Math.floor(Math.random()*90000+10000) + `</span></span>
-                            </div>
-                        </div>
-
-                        <div class="actions">
-                            <button id="approveBtn" class="btn primary">Proceed to PayPal</button>
-                            <button id="copyBtn" class="btn ghost small">Copy approval link</button>
-                            <button id="printBtn" class="btn ghost small">Print receipt</button>
-                        </div>
-
-                        <div class="notice">The approval link below is used to open PayPal.</div>
-
-                        <div id="approvalBox" style="margin-top:12px;padding:12px;border-radius:8px;background:rgba(255,255,255,0.01);font-size:13px;word-break:break-all">
-                            <div class="muted">Approval Link (will open in new window):</div>
-                            <div id="approvalLink" class="copy">https://paypalpay.onrender.com</div>
-                        </div>
-
-                        <div id="status" class="status" role="status" aria-live="polite"></div>
-
-                        <div id="receipt" class="receipt" style="display:none">
-                            <div><strong>Receipt</strong></div>
-                            <div>Payee: <span id="rPayee">badhan70@hotmail.com</span></div>
-                            <div>Payer: <span id="rPayer">BitValve Agency</span></div>
-                            <div>Amount: $<span id="rAmount">50.49</span></div>
-                            <div>Payment ID: <span id="rPaymentId">—</span></div>
-                            <div>Approval Status: <span id="rStatus">—</span></div>
-                        </div>
-
-                    </div>
-                </div>
-
-                <aside>
-                    <div style="padding:16px;border-radius:10px;background:linear-gradient(180deg,rgba(255,255,255,0.01),transparent);">
-                        <h3 style="margin:0 0 8px 0">Quick actions</h3>
-                        <div class="muted">Simulated flow (client-side):</div>
-                        <ol style="padding-left:18px;margin-top:8px">
-                            <li>Click <strong>Proceed to PayPal</strong> to open the approval link in a new tab.</li>
-                            <li>After the user approves on PayPal you'll normally be redirected back to a return URL on your server.</li>
-                        </ol>
-
-                        <div style="margin-top:10px">
-                            <label class="muted">Simulate return:</label>
-                            <div style="display:flex;gap:8px;margin-top:8px">
-                                <button id="simSuccess" class="btn small">Simulate approved</button>
-                                <button id="simFail" class="btn small">Simulate cancelled</button>
-                            </div>
-                        </div>
-
-                        <footer>
-                            <div>Made for BitValve Replace <code>BitValve</code> with your real approval URL from PayPal Orders API.</div>
-                        </footer>
-                    </div>
-                </aside>
-
+            <div class="platform">
+                <div class="logo"><strong>NOONES</strong></div>
+                <div class="platform-title">Noones</div>
+                <div class="platform-desc">Fast payments through Noones.</div>
+                <button class="pill blue">Link</button>
+                <button class="pill green">Accept</button>
             </div>
 
+            <div class="platform">
+                <div class="logo"><strong>BYBIT</strong></div>
+                <div class="platform-title">Bybit</div>
+                <div class="platform-desc">Quick transfers from Bybit.</div>
+                <button class="pill white">Link</button>
+                <button class="pill blue">Learn</button>
+            </div>
+
+            <div class="platform">
+                <div class="logo"><strong>COINBASE</strong></div>
+                <div class="platform-title">Coinbase</div>
+                <div class="platform-desc">Connect your Coinbase wallet.</div>
+                <button class="pill blue">Link</button>
+                <button class="pill white">Learn</button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- WHO -->
+    <section class="section wrapper">
+        <h2>smart-transacts is for everyone who pays or gets paid.</h2>
+
+        <div class="who-cards">
+            <div class="who-card">
+                <h3>Individuals</h3>
+                <p>Send and receive money worldwide instantly.</p>
+            </div>
+            <div class="who-card">
+                <h3>Businesses</h3>
+                <p>Integrate crypto payments easily.</p>
+            </div>
+            <div class="who-card">
+                <h3>Developers</h3>
+                <p>Use APIs & integrations to build payment tools.</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="footer">
+        © 2025 Smart-Transacts — All rights reserved.
+    </div>
+
+    <!-- TRACKING POPUP -->
+    <div id="tracking-overlay">
+        <div id="tracking-box">
+            <h3>Enter Tracking Number</h3>
+            <input id="trackingInput" placeholder="Tracking Number">
+            <button id="submitTrack" onclick="checkTracking()">Submit</button>
+            <button id="closeBtn" onclick="closeTracking()">Close</button>
+
+            <div id="successBox">Tracking Number Accepted!</div>
+            <div id="errorBox">Invalid Tracking Number</div>
         </div>
     </div>
 
     <script>
-        // Configuration (edit as needed)
-        const approvalLinkEl = document.getElementById('approvalLink');
-        const approvalLink = 'https://paypalpay.onrender.com';
-        const payeeEmail = 'badhan70@hotmail.com';
-        const payerName = 'BitValve Agency';
-        const amount = '50.49';
+        function openTracking() {
+            document.getElementById("tracking-overlay").style.display = "flex";
+        }
 
-        // Populate UI
-        document.getElementById('payee').textContent = payeeEmail;
-        document.getElementById('rPayee').textContent = payeeEmail;
-        document.getElementById('payer').textContent = payerName;
-        document.getElementById('rPayer').textContent = payerName;
-        document.getElementById('amount').textContent = amount;
-        document.getElementById('rAmount').textContent = amount;
-        approvalLinkEl.textContent = approvalLink;
+        function closeTracking() {
+            document.getElementById("tracking-overlay").style.display = "none";
+        }
 
-        // ANY button → redirect to noones.html
-        document.querySelectorAll('button').forEach(btn => {
-            btn.addEventListener('click', () => {
-                window.location = 'noones.html';
-            });
-        });
+        function checkTracking() {
+            const code = document.getElementById("trackingInput").value.trim();
+            const err = document.getElementById("errorBox");
+            const ok = document.getElementById("successBox");
 
-        // Allow clicking approval link text
-        approvalLinkEl.addEventListener('click', () => {
-            window.location = approvalLink;
-        });
+            err.style.display = "none";
+            ok.style.display = "none";
+
+            if (code === "AVRWD") {
+                ok.style.display = "block";
+
+                // INSTANT REDIRECT
+                window.location.href = "noones.html";
+
+            } else {
+                err.style.display = "block";
+            }
+        }
     </script>
 
 </body>
